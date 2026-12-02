@@ -1,7 +1,7 @@
 # FairList Release Report
 
 **Product:** FairList — free multilingual-capable global job search  
-**Revision:** `b53fa7f` on `main` (https://github.com/ShabanSheikh/fairlist)  
+**Revision:** `a245481` on `main` (https://github.com/ShabanSheikh/fairlist)  
 **Report date:** 2026-12-02  
 **Environment:** local disposable stack on developer workstation (Docker Postgres 16, Mailpit, fixture HTTP source, Next.js production build, Python 3.12 worker)  
 **Public deployment:** **not performed** (repository published; app not deployed to staging/production)

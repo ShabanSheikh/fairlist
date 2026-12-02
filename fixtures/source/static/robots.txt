@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /feed.json
+Allow: /jobs/
+
+User-agent: FairListBot
+Allow: /
+Crawl-delay: 0

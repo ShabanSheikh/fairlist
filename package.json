@@ -1,0 +1,27 @@
+{
+  "name": "fairlist",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w web",
+    "dev:worker": "cd worker && (test -x .venv/bin/python && .venv/bin/python -m fairlist_worker run || python3 -m fairlist_worker run)",
+    "test": "npm run test:unit && npm run test:worker",
+    "test:unit": "npm run test -w web",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
+    "test:worker": "cd worker && (test -x .venv/bin/python && .venv/bin/python -m pytest || python3 -m pytest)",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck -w web",
+    "build": "npm run build -w web",
+    "db:up": "docker compose up -d db",
+    "fixture:up": "docker compose up -d fixture-source",
+    "services:up": "docker compose up -d db mailpit fixture-source",
+    "postinstall": "playwright install chromium 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^20"
+  }
+}

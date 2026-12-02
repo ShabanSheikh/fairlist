@@ -1,0 +1,42 @@
+{
+  "id": "eng-montreal-001",
+  "external_requisition_id": "REQ-MTL-001",
+  "title": "Ingénieure logiciel senior",
+  "title_language": "fr",
+  "employer": "Nordic Systems Québec",
+  "description_summary": "Conception de services répartis. Required working language: French. Ad language: English summary available.",
+  "workplace": "hybrid",
+  "residence_eligibility": [
+    "CA"
+  ],
+  "worldwide_eligibility": "no",
+  "relocation": "yes",
+  "visa_sponsorship": "no",
+  "profession": "software_engineering",
+  "category": "technology",
+  "country_code": "CA",
+  "region": "Québec",
+  "city": "Montréal",
+  "required_skills": [
+    "Python",
+    "PostgreSQL"
+  ],
+  "preferred_skills": [
+    "Kafka"
+  ],
+  "experience_years_min": 3,
+  "experience_years_max": null,
+  "seniority": "senior",
+  "ad_language": "en",
+  "working_language": "fr",
+  "employment_type": "full_time",
+  "salary_min": 110000,
+  "salary_max": 140000,
+  "salary_currency": "CAD",
+  "salary_period": "year",
+  "salary_disclosed": true,
+  "employer_published_at": "2026-03-01T15:00:00-05:00",
+  "application_deadline": "2026-04-15T23:59:59-04:00",
+  "apply_path": "/jobs/eng-montreal-001/apply",
+  "status": "active"
+}

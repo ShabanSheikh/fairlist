@@ -1,0 +1,41 @@
+{
+  "id": "remote-ca-002",
+  "external_requisition_id": "REQ-REMOTE-CA-002",
+  "title": "Customer Success Associate",
+  "title_language": "en",
+  "employer": "Maple Support Co",
+  "description_summary": "Remote role restricted to applicants residing in Canada. Not worldwide.",
+  "workplace": "remote",
+  "residence_eligibility": [
+    "CA"
+  ],
+  "worldwide_eligibility": "no",
+  "relocation": "no",
+  "visa_sponsorship": "unspecified",
+  "profession": "customer_success",
+  "category": "operations",
+  "country_code": "CA",
+  "region": null,
+  "city": null,
+  "required_skills": [
+    "CRM"
+  ],
+  "preferred_skills": [
+    "French"
+  ],
+  "experience_years_min": null,
+  "experience_years_max": null,
+  "seniority": "entry",
+  "ad_language": "en",
+  "working_language": "en",
+  "employment_type": "full_time",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "salary_disclosed": false,
+  "employer_published_at": "2026-03-10T12:00:00Z",
+  "application_deadline": null,
+  "apply_path": "/jobs/remote-ca-002/apply",
+  "status": "active"
+}

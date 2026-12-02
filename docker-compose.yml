@@ -1,0 +1,79 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fairlist
+      POSTGRES_PASSWORD: fairlist_dev
+      POSTGRES_DB: fairlist
+    ports:
+      - "5433:5432"
+    volumes:
+      - fairlist_pg:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fairlist -d fairlist"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  fixture-source:
+    build:
+      context: ./fixtures/source
+    ports:
+      - "8099:8099"
+    volumes:
+      - ./fixtures/source/jobs:/app/jobs
+      - ./fixtures/source/static:/app/static
+    environment:
+      FIXTURE_PORT: "8099"
+
+  worker:
+    build:
+      context: ./worker
+    depends_on:
+      db:
+        condition: service_healthy
+      fixture-source:
+        condition: service_started
+      mailpit:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://fairlist:fairlist_dev@db:5432/fairlist
+      FIXTURE_SOURCE_BASE: http://fixture-source:8099
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      WORKER_MODE: loop
+      CRAWLER_USER_AGENT: FairListBot/1.0 (+https://fairlist.example/bot)
+    volumes:
+      - ./worker:/app
+    command: ["python", "-m", "fairlist_worker", "run"]
+
+  web:
+    build:
+      context: ./apps/web
+      target: runner
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://fairlist:fairlist_dev@db:5432/fairlist
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      ADS_ENABLED: "false"
+      OPERATOR_SESSION_SECRET: local-dev-operator-secret-change-me
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+    ports:
+      - "3000:3000"
+
+volumes:
+  fairlist_pg:

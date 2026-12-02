@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-surface: rgba(15, 23, 32, 0.72);
+  --color-surface-elevated: rgba(22, 32, 44, 0.92);
+  --color-ink: #e8f4f2;
+  --color-ink-muted: #9fb8b3;
+  --color-accent: #2dd4bf;
+  --color-accent-soft: rgba(45, 212, 191, 0.14);
+  --color-border: rgba(148, 177, 171, 0.22);
+  --shadow-card: 0 18px 48px rgba(5, 14, 20, 0.35);
+  --mesh-a: #0f3d45;
+  --mesh-b: #1a2f3f;
+  --mesh-c: #0d2229;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-body text-ink antialiased min-h-screen;
+    background-color: var(--mesh-c);
+    background-image:
+      radial-gradient(ellipse 120% 80% at 10% -10%, var(--mesh-a) 0%, transparent 55%),
+      radial-gradient(ellipse 90% 70% at 90% 0%, #1e4d52 0%, transparent 50%),
+      radial-gradient(ellipse 100% 100% at 50% 100%, var(--mesh-b) 0%, var(--mesh-c) 70%);
+    background-attachment: fixed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-transparent;
+  }
+}

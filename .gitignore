@@ -32,3 +32,4 @@ apps/web/.env.local
 playwright/.cache/
 test-results/
 playwright-report/
+tests/e2e/report/

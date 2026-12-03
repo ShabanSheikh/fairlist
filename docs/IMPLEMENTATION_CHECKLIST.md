@@ -1,5 +1,7 @@
 # FairList — Implementation Checklist
 
+> Prefer updating the living tracker: **[../PLAN.md](../PLAN.md)** (planned vs done, backlog, owner gates).
+
 Product: free multilingual global job search; index eligible public vacancies; Apply → original URL; ads (disabled by default).
 
 ## Slice 0 — Foundation

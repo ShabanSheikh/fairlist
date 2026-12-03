@@ -57,6 +57,7 @@ Set `OPERATOR_BOOTSTRAP_TOKEN` once, create the first operator at `/operator`, t
 
 ## Docs
 
+- [PLAN.md](PLAN.md) — **plan & progress tracker** (planned vs done; update as you ship)
 - [docs/SETUP.md](docs/SETUP.md)
 - [docs/OPERATIONS.md](docs/OPERATIONS.md)
 - [docs/RELEASE_REPORT.md](docs/RELEASE_REPORT.md)
